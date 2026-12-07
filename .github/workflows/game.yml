@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   validate:
-    name: Проверка кода
+    name: Проверка кода и сборка
     runs-on: ubuntu-latest
     steps:
       - name: Клонирование репозитория
@@ -41,6 +41,16 @@ jobs:
       - name: Валидация HTML
         run: npx --yes html-validate index.html
 
+      - name: Настройка GitHub Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Загрузка артефакта
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
   deploy:
     name: Деплой на GitHub Pages
     needs: validate
@@ -50,17 +60,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Клонирование репозитория
-        uses: actions/checkout@v4
-
-      - name: Настройка GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Загрузка артефакта
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-
       - name: Публикация на GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

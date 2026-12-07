@@ -1,3 +1,779 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X0 Studio — Цифровая веб-студия</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --bg-alt: #121622;
+      --surface: #171c2b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f8;
+      --muted: #9aa3b8;
+      --accent: #6c63ff;
+      --accent-hover: #574ee8;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fc;
+      --bg-alt: #edf1f8;
+      --surface: #ffffff;
+      --border: rgba(15, 23, 42, 0.08);
+      --text: #111827;
+      --muted: #5b6476;
+      --accent: #5b52f5;
+      --accent-hover: #473ee0;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav__link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav__link:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .hero {
+      padding: 90px 0 70px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero__title {
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero__subtitle {
+      max-width: 600px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero__actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn--ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat__num {
+      display: block;
+      font-size: 1.9rem;
+      color: var(--accent);
+    }
+
+    .stat__label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 76px 0;
+    }
+
+    .section--alt {
+      background: var(--bg-alt);
+    }
+
+    .section__title {
+      font-size: 1.9rem;
+      margin-bottom: 32px;
+      letter-spacing: -0.02em;
+    }
+
+    .section__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section__head .section__title {
+      margin-bottom: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .grid--3 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card,
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover,
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    }
+
+    .card__icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    .card__title {
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .card__text {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-card__thumb {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-1 { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+    .gradient-2 { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+    .gradient-3 { background: linear-gradient(135deg, #10b981, #3b82f6); }
+
+    .project-card__body {
+      padding: 20px;
+    }
+
+    .project-card__body h3 {
+      margin: 8px 0 6px;
+    }
+
+    .project-card__body p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .field input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    .checkboxes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    .check input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+    }
+
+    .calc-result {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .calc-result__label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .calc-result__price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .calc-result__note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact__desc {
+      color: var(--muted);
+      max-width: 400px;
+    }
+
+    .form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-box,
+      .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">X<span>0</span></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#services" class="nav__link">Услуги</a>
+        <a href="#projects" class="nav__link">Проекты</a>
+        <a href="#calculator" class="nav__link">Калькулятор</a>
+        <a href="#contact" class="nav__link">Контакты</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Переключить тему">
+        ☀️
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__content">
+        <span class="badge">Веб-разработка &amp; Дизайн</span>
+        <h1 class="hero__title">Создаём быстрые и современные сайты</h1>
+        <p class="hero__subtitle">
+          От минималистичных лендингов до интерактивных веб-приложений. Чистый код,
+          адаптивная вёрстка и продуманный пользовательский опыт.
+        </p>
+        <div class="hero__actions">
+          <a href="#calculator" class="btn btn--primary">Рассчитать стоимость</a>
+          <a href="#projects" class="btn btn--ghost">Смотреть работы</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong class="stat__num" data-target="48">0</strong>
+            <span class="stat__label">Запущенных проектов</span>
+          </div>
+          <div class="stat">
+            <strong class="stat__num" data-target="99">0</strong>
+            <span class="stat__label">% оценки Lighthouse</span>
+          </div>
+          <div class="stat">
+            <strong class="stat__num" data-target="5">0</strong>
+            <span class="stat__label">Лет в разработке</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section__title">Что мы делаем</h2>
+        <div class="grid grid--3">
+          <article class="card">
+            <div class="card__icon">⚡</div>
+            <h3 class="card__title">Лендинги и промо</h3>
+            <p class="card__text">
+              Высокая скорость загрузки, чёткая структура и анимации, которые помогают конвертировать посетителей в клиентов.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card__icon">🎨</div>
+            <h3 class="card__title">UI/UX Дизайн</h3>
+            <p class="card__text">
+              Продуманные интерфейсы с поддержкой тёмной и светлой тем, доступностью и адаптацией под любые экраны.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card__icon">🧩</div>
+            <h3 class="card__title">Веб-приложения</h3>
+            <p class="card__text">
+              Интерактивные сервисы на современном JavaScript с мгновенным откликом и чистой архитектурой.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Избранные проекты</h2>
+          <div class="filters" role="group" aria-label="Фильтр проектов">
+            <button class="filter-btn active" data-filter="all" type="button">Все</button>
+            <button class="filter-btn" data-filter="web" type="button">Веб-сайты</button>
+            <button class="filter-btn" data-filter="app" type="button">Приложения</button>
+            <button class="filter-btn" data-filter="design" type="button">Дизайн</button>
+          </div>
+        </div>
+
+        <div class="grid grid--3" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <div class="project-card__thumb gradient-1">Aurora Travel</div>
+            <div class="project-card__body">
+              <span class="tag">Веб-сайт</span>
+              <h3>Aurora Travel</h3>
+              <p>Интерактивный гид по северному сиянию с бронированием туров.</p>
+            </div>
+          </article>
+          <article class="project-card" data-category="app">
+            <div class="project-card__thumb gradient-2">Pulse Tasks</div>
+            <div class="project-card__body">
+              <span class="tag">Приложение</span>
+              <h3>Pulse Tasks</h3>
+              <p>Минималистичный трекер задач с фокусом на продуктивность.</p>
+            </div>
+          </article>
+          <article class="project-card" data-category="design">
+            <div class="project-card__thumb gradient-3">Mono Audio</div>
+            <div class="project-card__body">
+              <span class="tag">Дизайн</span>
+              <h3>Mono Audio</h3>
+              <p>Дизайн-система и промо-страница для бренда беспроводной акустики.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator" class="section">
+      <div class="container">
+        <h2 class="section__title">Калькулятор проекта</h2>
+        <div class="calc-box">
+          <div class="calc-controls">
+            <div class="field">
+              <label for="projectType">Тип проекта</label>
+              <select id="projectType">
+                <option value="30000">Лендинг (от 30 000 ₽)</option>
+                <option value="60000">Корпоративный сайт (от 60 000 ₽)</option>
+                <option value="95000">Веб-приложение (от 95 000 ₽)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="pagesRange">Количество экранов / страниц: <strong id="pagesValue">5</strong></label>
+              <input id="pagesRange" type="range" min="1" max="15" value="5">
+            </div>
+
+            <div class="checkboxes">
+              <label class="check">
+                <input type="checkbox" class="addon" value="15000">
+                <span>Индивидуальный UI-дизайн (+15 000 ₽)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" class="addon" value="10000">
+                <span>Анимации и микро-взаимодействия (+10 000 ₽)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" class="addon" value="12000">
+                <span>Базовая SEO-оптимизация (+12 000 ₽)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <span class="calc-result__label">Примерная оценка</span>
+            <div class="calc-result__price" id="totalPrice">55 000 ₽</div>
+            <p class="calc-result__note">Срок разработки: <strong id="estDays">10 дней</strong></p>
+            <a href="#contact" class="btn btn--primary btn--full">Обсудить проект</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--alt">
+      <div class="container contact-wrap">
+        <div>
+          <h2 class="section__title">Свяжитесь с нами</h2>
+          <p class="contact__desc">
+            Оставьте заявку, и мы вернёмся с предложением в течение одного рабочего дня.
+          </p>
+        </div>
+        <form id="contactForm" class="form" novalidate>
+          <div class="field">
+            <label for="nameInput">Имя</label>
+            <input id="nameInput" type="text" placeholder="Алексей" required>
+          </div>
+          <div class="field">
+            <label for="emailInput">Email</label>
+            <input id="emailInput" type="email" placeholder="alex@example.com" required>
+          </div>
+          <div class="field">
+            <label for="msgInput">О проекте</label>
+            <textarea id="msgInput" rows="3" placeholder="Коротко расскажите о задаче..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 X0 Studio</span>
+      <span>Сделано на HTML, CSS и JavaScript</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("x0-theme") || "dark";
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("x0-theme", theme);
+    }
+
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    function animateCounters() {
+      const counters = document.querySelectorAll(".stat__num");
+      counters.forEach((el) => {
+        const target = Number(el.dataset.target);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 30));
+
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 25);
+      });
+    }
+
+    animateCounters();
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        projectCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const projectType = document.getElementById("projectType");
+    const pagesRange = document.getElementById("pagesRange");
+    const pagesValue = document.getElementById("pagesValue");
+    const addons = document.querySelectorAll(".addon");
+    const totalPrice = document.getElementById("totalPrice");
+    const estDays = document.getElementById("estDays");
+
+    function updateCalculator() {
+      const base = Number(projectType.value);
+      const pages = Number(pagesRange.value);
+      pagesValue.textContent = pages;
+
       let addonsSum = 0;
       addons.forEach((item) => {
         if (item.checked) addonsSum += Number(item.value);

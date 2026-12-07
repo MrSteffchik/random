@@ -1,43 +1,45 @@
-        </div>
-      </div>
-    </section>
+      let addonsSum = 0;
+      addons.forEach((item) => {
+        if (item.checked) addonsSum += Number(item.value);
+      });
 
-    <section id="contact" class="section section--alt">
-      <div class="container contact-wrap">
-        <div>
-          <h2 class="section__title">Свяжитесь с нами</h2>
-          <p class="contact__desc">
-            Оставьте заявку, и мы вернёмся с предложением в течение одного рабочего дня.
-          </p>
-        </div>
-        <form id="contactForm" class="form" novalidate>
-          <div class="field">
-            <label for="nameInput">Имя</label>
-            <input id="nameInput" type="text" placeholder="Алексей" required>
-          </div>
-          <div class="field">
-            <label for="emailInput">Email</label>
-            <input id="emailInput" type="email" placeholder="alex@example.com" required>
-          </div>
-          <div class="field">
-            <label for="msgInput">О проекте</label>
-            <textarea id="msgInput" rows="3" placeholder="Коротко расскажите о задаче..." required></textarea>
-          </div>
-          <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
-        </form>
-      </div>
-    </section>
-  </main>
+      const total = base + pages * 5000 + addonsSum;
+      const days = Math.max(5, Math.round(pages * 1.4 + (addonsSum > 0 ? 4 : 2)));
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span>© 2026 X0 Studio</span>
-      <span>Сделано на HTML, CSS и JavaScript</span>
-    </div>
-  </footer>
+      totalPrice.textContent = `${total.toLocaleString("ru-RU")} ₽`;
+      estDays.textContent = `${days} дней`;
+    }
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    projectType.addEventListener("change", updateCalculator);
+    pagesRange.addEventListener("input", updateCalculator);
+    addons.forEach((item) => item.addEventListener("change", updateCalculator));
+    updateCalculator();
 
-  <script src="script.js"></script>
+    const contactForm = document.getElementById("contactForm");
+    const toast = document.getElementById("toast");
+    let toastTimeout;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("nameInput").value.trim();
+      const email = document.getElementById("emailInput").value.trim();
+      const msg = document.getElementById("msgInput").value.trim();
+
+      if (!name || !email.includes("@") || !msg) {
+        showToast("Пожалуйста, заполните все поля корректно");
+        return;
+      }
+
+      contactForm.reset();
+      showToast(`Спасибо, ${name}! Заявка отправлена.`);
+    });
+  </script>
 </body>
 </html>

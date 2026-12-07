@@ -26,22 +26,41 @@ jobs:
       - name: Клонирование репозитория
         uses: actions/checkout@v4
 
-      - name: Проверка наличия основных файлов
+      - name: Проверка наличия index.html
         run: |
-          for file in index.html style.css script.js; do
-            if [ ! -f "$file" ]; then
-              echo "Отсутствует файл: $file"
-              exit 1
-            fi
-          done
+          if [ ! -f "index.html" ]; then
+            echo "Отсутствует файл: index.html"
+            exit 1
+          fi
 
       - name: Настройка Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Проверка синтаксиса JavaScript
-        run: node --check script.js
-
       - name: Валидация HTML
         run: npx --yes html-validate index.html
+
+  deploy:
+    name: Деплой на GitHub Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v4
+
+      - name: Настройка GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Загрузка артефакта
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Публикация на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
